@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>L’Oréal Smart Product Advisor</title>
+
+    <!-- Icons + Fonts -->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Ia"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="page-wrapper">
+      <!------- Header / Branding ------->
+      <header class="site-header">
+        <div class="brand-row">
+          <!-- If you have the provided L’Oréal logo asset, put it in /img/loreal-logo.png -->
+          <img
+            src="img/loreal-logo.png"
+            alt="L’Oréal Paris"
+            class="brand-logo"
+          />
+          <div class="title-block">
+            <h1 class="site-title">Smart Product Advisor</h1>
+            <p class="site-tagline">Personalized beauty, powered by AI</p>
+          </div>
+        </div>
+      </header>
+
+      <!------- Main Chat Area ------->
+      <main class="main-content">
+        <section class="chatbox" aria-label="Chat with L’Oréal Assistant">
+          <!-- recent question / LevelUp "Display User Question" -->
+          <div id="lastQuestionWrapper" class="last-question-card hidden">
+            <h2 class="last-question-heading">You asked:</h2>
+            <p id="lastQuestionText" class="last-question-text"></p>
+          </div>
+
+          <!-- Scrollable messages container -->
+          <div id="chatWindow" class="chat-window" aria-live="polite">
+            <!-- JS will append .message-bubble.user and .message-bubble.assistant here -->
+          </div>
+
+          <!-- Chat form -->
+          <form id="chatForm" class="chat-form">
+            <label for="userInput" class="visually-hidden">Message</label>
+            <input
+              id="userInput"
+              name="userInput"
+              type="text"
+              placeholder="Ask me about skincare, makeup, haircare, or fragrance…"
+              autocomplete="off"
+              required
+            />
+            <button type="submit" id="sendBtn" class="send-btn">
+              <span class="material-icons" aria-hidden="true">send</span>
+              <span class="visually-hidden">Send message</span>
+            </button>
+          </form>
+        </section>
+      </main>
+
+      <!------- Footer Links / Legal ------->
+      <footer class="site-footer">
+        <p class="legal-line">
+          &copy; 2025 L’Oréal (Student Project). For educational use only.
+        </p>
+        <nav class="footer-nav">
+          <!-- These URLs can stay placeholders for now -->
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Terms of Use</a>
+          <a href="#" class="footer-link">Contact</a>
+        </nav>
+      </footer>
+    </div>
+
+    <!-- DEV ONLY: secrets.js is ONLY used locally so you don't commit your real key.
+         Remove this <script> in production and switch script.js to call your Cloudflare Worker. -->
+
+    <script src="script.js"></script>
+  </body>
+</html>
