@@ -39,6 +39,40 @@
 
       <!------- Main Chat Area ------->
       <main class="main-content">
+        <!-- Product Routine Builder -->
+        <section class="routine-builder" aria-label="Select L’Oréal Products">
+          <h2 class="section-title">Build Your Routine</h2>
+
+          <!-- Category Filter -->
+          <div class="controls">
+            <label for="categorySelect">Choose a category:</label>
+            <select id="categorySelect">
+              <option value="all">All</option>
+              <option value="skincare">Skincare</option>
+              <option value="haircare">Haircare</option>
+              <option value="makeup">Makeup</option>
+              <option value="fragrance">Fragrance</option>
+            </select>
+          </div>
+
+          <!-- Product Grid -->
+          <div id="productGrid" class="product-grid">
+            <!-- JS will populate product cards from products.json -->
+          </div>
+
+          <!-- Selected Products -->
+          <aside class="selected-products">
+            <h3>Your Selected Products</h3>
+            <ul id="selectedList"></ul>
+            <button id="clearSelections" class="btn-clear">Clear All</button>
+          </aside>
+
+          <!-- Generate Routine -->
+          <button id="generateRoutine" class="btn-primary">
+            Generate Routine
+          </button>
+        </section>
+
         <section class="chatbox" aria-label="Chat with L’Oréal Assistant">
           <!-- recent question / LevelUp "Display User Question" -->
           <div id="lastQuestionWrapper" class="last-question-card hidden">

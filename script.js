@@ -192,6 +192,127 @@ chatForm.addEventListener("submit", async (e) => {
   });
   renderMessage("assistant", assistantReplyText);
 });
+// --- Product Routine Builder Logic ---
+
+let allProducts = [];
+let selectedProducts =
+  JSON.parse(localStorage.getItem("selectedProducts")) || [];
+
+// Load product data
+fetch("products.json")
+  .then((res) => res.json())
+  .then((data) => {
+    allProducts = data;
+    displayProducts(allProducts);
+    renderSelected();
+  });
+
+// Display products in grid
+function displayProducts(list) {
+  const grid = document.getElementById("productGrid");
+  grid.innerHTML = "";
+  list.forEach((prod) => {
+    const card = document.createElement("div");
+    card.className = "product-card";
+    if (selectedProducts.find((p) => p.name === prod.name))
+      card.classList.add("selected");
+    card.innerHTML = `
+      <h4>${prod.brand}</h4>
+      <p>${prod.name}</p>
+      <small>${prod.category}</small>
+    `;
+    card.addEventListener("click", () => {
+      toggleSelect(prod);
+
+      // Brief highlight flash
+      card.classList.add("selected");
+      setTimeout(() => card.classList.remove("selected"), 300);
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+// Filter by category
+document.getElementById("categorySelect").addEventListener("change", (e) => {
+  const cat = e.target.value;
+  const filtered =
+    cat === "all" ? allProducts : allProducts.filter((p) => p.category === cat);
+  displayProducts(filtered);
+});
+
+// Select/unselect products
+function toggleSelect(product) {
+  const index = selectedProducts.findIndex((p) => p.name === product.name);
+  if (index >= 0) selectedProducts.splice(index, 1);
+  else selectedProducts.push(product);
+  localStorage.setItem("selectedProducts", JSON.stringify(selectedProducts));
+  renderSelected();
+}
+
+// Update selected list
+function renderSelected() {
+  const list = document.getElementById("selectedList");
+  list.innerHTML = selectedProducts.map((p) => `<li>${p.name}</li>`).join("");
+}
+
+// Clear selections
+document.getElementById("clearSelections").addEventListener("click", () => {
+  selectedProducts = [];
+  localStorage.removeItem("selectedProducts");
+  renderSelected();
+});
+
+// Generate Routine
+const generateBtn = document.getElementById("generateRoutine");
+
+generateBtn.addEventListener("click", async () => {
+  if (selectedProducts.length === 0) {
+    alert("Please select at least one product first.");
+    return;
+  }
+
+  // Disable button + show loading text
+  generateBtn.disabled = true;
+  const originalText = generateBtn.textContent;
+  generateBtn.textContent = "Generating... ⏳";
+
+  const prompt = `Create a personalized beauty routine using these L’Oréal products: ${selectedProducts
+    .map((p) => p.name)
+    .join(", ")}.`;
+
+  try {
+    const response = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        messages: [
+          {
+            role: "system",
+            content: "You are a helpful L’Oréal beauty advisor.",
+          },
+          { role: "user", content: prompt },
+        ],
+      }),
+    });
+
+    const data = await response.json();
+    renderMessage(
+      "assistant",
+      data.reply || "Sorry, I couldn’t generate a routine."
+    );
+  } catch (err) {
+    console.error("Routine generation failed:", err);
+    renderMessage(
+      "assistant",
+      "⚠️ Sorry, something went wrong while generating your routine."
+    );
+  } finally {
+    // Re-enable button + reset text
+    generateBtn.disabled = false;
+    generateBtn.textContent = originalText;
+  }
+});
 
 /* ===== Initial greeting in the chat window ===== */
 renderMessage(

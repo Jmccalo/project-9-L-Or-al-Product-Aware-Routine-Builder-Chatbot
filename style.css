@@ -337,3 +337,68 @@ body {
 .brand-logo:hover {
   opacity: 1;
 }
+.routine-builder {
+  border: 2px solid #e3a535;
+  padding: 1rem;
+  border-radius: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.product-card {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 0.75rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.product-card:hover,
+.product-card.selected {
+  background-color: #e3a535; /* L’Oréal gold/yellow */
+  color: #000; /* black text for contrast */
+  border-color: #c8901d; /* darker gold border */
+  box-shadow: 0 0 10px rgba(227, 165, 53, 0.4);
+  transform: scale(1.02);
+  transition: 0.2s ease;
+}
+
+}
+.btn-primary,
+.btn-clear {
+  font-family: 'Montserrat', sans-serif;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Primary button (Generate Routine) */
+.btn-primary {
+  background-color: #e3a535; /* L’Oréal gold/yellow */
+  color: #000; /* better contrast on yellow */
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: #c8901d; /* darker gold hover */
+  box-shadow: 0 0 10px rgba(227, 165, 53, 0.4);
+}
+
+/* Clear button */
+.btn-clear {
+  background-color: #fff;
+  border-color: #e3a535;
+  color: #e3a535;
+}
+
+.btn-clear:hover {
+  background-color: #e3a535;
+  color: #000;
+}
+

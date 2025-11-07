@@ -1,0 +1,50 @@
+[
+  {
+    "brand": "CeraVe",
+    "name": "Hydrating Facial Cleanser",
+    "category": "skincare",
+    "description": "A gentle, non-foaming cleanser with ceramides and hyaluronic acid for normal to dry skin."
+  },
+  {
+    "brand": "L’Oréal Paris",
+    "name": "Revitalift 1.5% Pure Hyaluronic Acid Serum",
+    "category": "skincare",
+    "description": "Hydrating serum that plumps and smooths the skin for a dewy glow."
+  },
+  {
+    "brand": "Garnier",
+    "name": "Fructis Sleek & Shine Shampoo",
+    "category": "haircare",
+    "description": "Argan oil-infused shampoo that tames frizz and adds long-lasting shine."
+  },
+  {
+    "brand": "L’Oréal Paris",
+    "name": "Elvive Dream Lengths Conditioner",
+    "category": "haircare",
+    "description": "Restores moisture and strengthens long, damaged hair."
+  },
+  {
+    "brand": "Lancôme",
+    "name": "Teint Idole Ultra Wear Foundation",
+    "category": "makeup",
+    "description": "Full-coverage, transfer-resistant foundation for a natural matte finish."
+  },
+  {
+    "brand": "Maybelline",
+    "name": "Lash Sensational Mascara",
+    "category": "makeup",
+    "description": "Fan-out lash mascara that adds volume and definition."
+  },
+  {
+    "brand": "Yves Saint Laurent",
+    "name": "Libre Eau de Parfum",
+    "category": "fragrance",
+    "description": "Floral lavender fragrance blended with orange blossom and musk accord."
+  },
+  {
+    "brand": "Giorgio Armani",
+    "name": "Acqua di Gio",
+    "category": "fragrance",
+    "description": "Classic fresh aquatic scent with notes of jasmine, rosemary, and patchouli."
+  }
+]
